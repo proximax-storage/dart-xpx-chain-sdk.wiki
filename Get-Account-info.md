@@ -44,7 +44,6 @@ Returns AccountInfo for multiple accounts.
   - **Addresses() Object** - addresses to get info from
 
 ``` dart
-  /// Create an Address from a given public key.
   var addressOne = new Address.fromPublicKey("95DE2FFDCC397BB9688DA28A18A70FDD23F4CE2EF4240A4A7B6BAF5DFA07E5DC", networkType);
 
   var addressTwo = new Address.fromPublicKey("C64FA80DB046F488CC1C480454834D4CAE8284DDC14D6E93332AD02E345FF2C5", networkType);
