@@ -25,9 +25,7 @@ void main() async {
   var client = NewClient(config, null);
 
   /// Create an Address from a given public key.
-  var address = new Address.fromPublicKey(
-      "95DE2FFDCC397BB9688DA28A18A70FDD23F4CE2EF4240A4A7B6BAF5DFA07E5DC",
-      networkType);
+  var address = new Address.fromPublicKey("95DE2FFDCC397BB9688DA28A18A70FDD23F4CE2EF4240A4A7B6BAF5DFA07E5DC", networkType);
 
   try {
     var result = await client.Account.GetAccountInfo(address);
@@ -36,4 +34,29 @@ void main() async {
     print("Exception when calling Account->GetAccountInfo: $e\n");
   }
 }
+```
+
+### Get AccountInfo for multiple accounts
+
+Returns AccountInfo for multiple accounts.
+
+- Following parameters required:
+  - **Addresses() Object** - addresses to get info from
+
+``` dart
+  /// Create an Address from a given public key.
+  var addressOne = new Address.fromPublicKey("95DE2FFDCC397BB9688DA28A18A70FDD23F4CE2EF4240A4A7B6BAF5DFA07E5DC", networkType);
+
+  var addressTwo = new Address.fromPublicKey("C64FA80DB046F488CC1C480454834D4CAE8284DDC14D6E93332AD02E345FF2C5", networkType);
+
+ var adds = new Addresses();
+  adds.addresses.add(addressOne.address);
+  adds.addresses.add(addressTwo.address);
+
+  try {
+    var result = await client.Account.GetAccountsInfo(adds);
+    print(result);
+  } catch (e) {
+    print("Exception when calling Account->GetAccountsInfo: $e\n");
+  }
 ```
