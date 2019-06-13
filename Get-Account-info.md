@@ -62,7 +62,7 @@ Returns AccountInfo for multiple accounts.
 
 ### Get confirmed transactions information
 
-Gets an array of confirmed transaction for which an account is signer or recipient.
+Gets an list of confirmed transaction for which an account is signer or recipient.
 - Following parameters required:
   - **Public Account** - account to get transactions associated.
 
@@ -75,5 +75,24 @@ Gets an array of confirmed transaction for which an account is signer or recipie
     print(result);
   } catch (e) {
     print("Exception when calling Account->Transactions: $e\n");
+  }
+```
+
+### Get incoming transactions information
+
+- Gets an list of transactions for which an account is the recipient.
+A transaction is said to be incoming regarding an account if the account is the recipient of a transaction.
+
+- Following parameters required:
+  - **Public Account** - account to get incoming transactions associated.
+
+``` dart
+  var addressOne = new PublicAccount.fromPublicKey("95DE2FFDCC397BB9688DA28A18A70FDD23F4CE2EF4240A4A7B6BAF5DFA07E5DC", networkType);
+
+  try {
+    var result = await client.Account.IncomingTransactions(addressOne);
+    print(result);
+  } catch (e) {
+    print("Exception when calling Account->IncomingTransactions: $e\n");
   }
 ```
