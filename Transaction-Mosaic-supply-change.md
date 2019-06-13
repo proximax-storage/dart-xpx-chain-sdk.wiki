@@ -1,0 +1,47 @@
+### Mosaic supply change transaction
+
+Mosaic supply change transaction is used to assign supply to a mosaic.
+This is done via a **NewMosaicSupplyChangeTransaction()**.
+
+- Following parameters are required:
+  - **Mosaic Id** - Mosaic identifier.
+  - **Direction**
+    - `Increase`
+    - `Decrease`
+  - **Delta** - The amount of supply to increase or decrease.
+
+```dart
+import 'package:xpx_chain_sdk/xpx_sdk.dart';
+
+const baseUrl = "http://bctestnet1.xpxsirius.io:3000";
+
+const networkType = PublicTest;
+
+void main() async {
+  var config = new NewConfig(baseUrl, networkType);
+
+  var client = NewClient(config, null);
+
+  /// Create an Account from a given Private key.
+  var account = new Account.fromPrivateKey(
+      "C7724760A0C4E13723FF2EF491A51534D5EC45AE9A248E52DE52E91E2566ED16",
+      networkType);
+
+  /// Create a Mosaic Supply Change transaction.
+  var mosaicSupplyChange = new MosaicSupplyChangeTransaction(
+      // The maximum amount of time to include the transaction in the blockchain.
+      new Deadline(hours: 1),
+      Increase,
+      BigInt.from(6392874329628787772),
+      new BigInt.from(10000),
+      // The network type
+      networkType);
+
+  var stx = account.sign(mosaicSupplyChange);
+
+  var restTx = await client.Transaction.AnnounceTransaction(stx);
+  print(restTx);
+  print("Hash: ${stx.hash}");
+  print("Signer: ${account.publicAccount.publicKey}");
+}
+```
