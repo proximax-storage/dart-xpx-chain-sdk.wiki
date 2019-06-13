@@ -34,3 +34,23 @@ void main() async {
   }
 }
 ```
+
+### Get transaction informations for a given array of transaction ids or hashes
+
+- Following parameters required:
+  - **TransactionIds ID or hash** - identifiers of transaction to get info about
+    - Example transaction id: "5BB4D6E2415CD84B7971BBAA"
+    - Example transaction hash: "C95B61BF128BF8D7ED12B997197F2CC220BF33A19BBCF10C67B22086BED85ED6"
+
+```dart
+  var txns = new TransactionIds();
+  txns.transactionIds.add("C0B0C87B76C9C8333F734EA5EA758B4C2144DC47F1AA62981931BAF489726333");
+  txns.transactionIds.add("BDD805FEAD00C53D114D670188046F3B0A12F9B1C2E6AF12FB8035FC9B0576EA");
+
+  try {
+    var result = await client.Transaction.GetTransactions(txns);
+    print(result);
+  } catch (e) {
+    print("Exception when calling Transaction->GetTransactions: $e\n");
+  }
+```
