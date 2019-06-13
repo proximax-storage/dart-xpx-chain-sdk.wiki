@@ -77,7 +77,7 @@ void main() async {
   }
 ```
 
-### Get the current score of the chain
+### Get the storage information
 
 ```dart
   try {
@@ -85,5 +85,16 @@ void main() async {
     print(result);
   } catch (e) {
     print("Exception when calling BlockChain->GetDiagnosticStorage: $e\n");
+  }
+```
+
+### Get the current score of the chain
+
+```dart
+  try {
+    var result = await client.BlockChain.GetBlockchainScore();
+    print(result);
+  } catch (e) {
+    print("Exception when calling BlockChain->GetBlockchainScore: $e\n");
   }
 ```
