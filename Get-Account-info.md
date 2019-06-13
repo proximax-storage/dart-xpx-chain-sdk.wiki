@@ -59,3 +59,21 @@ Returns AccountInfo for multiple accounts.
     print("Exception when calling Account->GetAccountsInfo: $e\n");
   }
 ```
+
+### Get confirmed transactions information
+
+Gets an array of confirmed transaction for which an account is signer or recipient.
+- Following parameters required:
+  - **Public Account** - account to get transactions associated with
+
+``` dart
+/// Create an Address from a given public key.
+  var addressOne = new PublicAccount.fromPublicKey("95DE2FFDCC397BB9688DA28A18A70FDD23F4CE2EF4240A4A7B6BAF5DFA07E5DC", networkType);
+
+  try {
+    var result = await client.Account.Transactions(addressOne);
+    print(result);
+  } catch (e) {
+    print("Exception when calling Account->Transactions: $e\n");
+  }
+```
