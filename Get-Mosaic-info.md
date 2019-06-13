@@ -48,3 +48,20 @@ void main() async {
     print("Exception when calling Mosaic->GetMosaics: $e\n");
   }
 ```
+
+### Get readable names for a set of mosaics
+
+- Following parameters required:
+  - **MosaicIds** - mosaics identifiers to get info about
+
+```dart
+  MosaicIds Ids = new MosaicIds();
+  Ids.add(XpxMosaicId);
+  
+  try {
+    var result = await client.Mosaic.GetMosaicsName(Ids);
+    print(result);
+  } catch (e) {
+    print("Exception when calling Mosaic->GetMosaicsName: $e\n");
+  }
+```
