@@ -96,3 +96,41 @@ A transaction is said to be incoming regarding an account if the account is the 
     print("Exception when calling Account->IncomingTransactions: $e\n");
   }
 ```
+
+### Get outgoing transactions information
+
+- Gets an list of transactions for which an account is the sender.
+A transaction is said to be outgoing egarding an account if the account is the sender of a transaction.
+
+- Following parameters required:
+  - **Public Account** - account to get outgoing transactions associated.
+
+``` dart
+  var addressOne = new PublicAccount.fromPublicKey("95DE2FFDCC397BB9688DA28A18A70FDD23F4CE2EF4240A4A7B6BAF5DFA07E5DC", networkType);
+
+  try {
+    var result = await client.Account.OutgoingTransactions(addressOne);
+    print(result);
+  } catch (e) {
+    print("Exception when calling Account->OutgoingTransactions: $e\n");
+  }
+```
+
+### Get unconfirmed transactions information
+
+- Gets the list of transactions for which an account is the sender or
+receiver and which have not yet been included in a block.
+
+- Following parameters required:
+  - **Public Account** - account to get unconfirmed transactions associated.
+
+``` dart
+  var addressOne = new PublicAccount.fromPublicKey("95DE2FFDCC397BB9688DA28A18A70FDD23F4CE2EF4240A4A7B6BAF5DFA07E5DC", networkType);
+
+  try {
+    var result = await client.Account.UnconfirmedTransactions(addressOne);
+    print(result);
+  } catch (e) {
+    print("Exception when calling Account->UnconfirmedTransactions: $e\n");
+  }
+```
