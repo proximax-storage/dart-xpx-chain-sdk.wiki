@@ -38,9 +38,7 @@ void main() async {
 ### Get transaction informations for a given array of transaction ids or hashes
 
 - Following parameters required:
-  - **TransactionIds ID or hash** - identifiers of transaction to get info about
-    - Example transaction id: "5BB4D6E2415CD84B7971BBAA"
-    - Example transaction hash: "C95B61BF128BF8D7ED12B997197F2CC220BF33A19BBCF10C67B22086BED85ED6"
+  - **TransactionIds** - identifiers of transaction to get info about
 
 ```dart
   var txns = new TransactionIds();
@@ -54,3 +52,4 @@ void main() async {
     print("Exception when calling Transaction->GetTransactions: $e\n");
   }
 ```
+
