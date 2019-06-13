@@ -64,7 +64,7 @@ Returns AccountInfo for multiple accounts.
 
 Gets an array of confirmed transaction for which an account is signer or recipient.
 - Following parameters required:
-  - **Public Account** - account to get transactions associated with
+  - **Public Account** - account to get transactions associated.
 
 ``` dart
 /// Create an Address from a given public key.
