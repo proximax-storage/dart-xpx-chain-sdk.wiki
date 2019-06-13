@@ -35,7 +35,7 @@ void main() async {
 }
 ```
 
-### Get transaction informations for a given array of transaction ids or hashes
+### Get transaction informations for a given list of transaction ids or hashes
 
 - Following parameters required:
   - **TransactionIds** - identifiers of transaction to get info about
