@@ -24,22 +24,22 @@ void main() {
 * The PublicAccount object describes an public Address, NetworkType.
 * first param - A public key in hex.
 * second param - A NetworkType:
-  * Public = Public net network.
-  * PublicTest = Public Test net network.
-  * Private = Private network.
-  * PrivateTest = Private test network.
+  * public = Public net network.
+  * publicTest = Public Test net network.
+  * private = Private network.
+  * privateTest = Private test network.
 * Return - A PublicAccount Object
 
 ```dart
 import 'package:xpx_chain_sdk/xpx_sdk.dart';
 
-const networkType = PublicTest;
+const networkType = publicTest;
 
 const publicKey = "37E95F604301545103E8AC3EFA5A40319DC05587B6192E9658052753356CDBB9";
 
 void main() async {
   var address = new Address.fromPublicKey(publicKey, networkType);
-  print("Address: ${address}\n");
+  print("Address: $address\n");
 }
 ```
 
@@ -48,16 +48,16 @@ void main() async {
 * The Account object describes an account private key, public key and address.
 * first param - A private key in hex.
 * second param - A NetworkType:
-  * Public = Public net network.
-  * PublicTest = Public Test net network.
-  * Private = Private network.
-  * PrivateTest = Private test network.
+  * public = Public net network.
+  * publicTest = Public Test net network.
+  * private = Private network.
+  * privateTest = Private test network.
 * Return - A Account Object
 
 ```dart
 import 'package:xpx_chain_sdk/xpx_sdk.dart';
 
-const networkType = PublicTest;
+const networkType = publicTest;
 
 const privateKey = "1ACE45EAD3C2F0811D9F4355F35BF78483324975083BE4E503EA49DFFEA691A0";
 
