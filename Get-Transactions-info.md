@@ -8,12 +8,12 @@
 ```dart
 import 'package:xpx_chain_sdk/xpx_sdk.dart';
 
-const baseUrl = "http://bctestnet1.xpxsirius.io:3000";
+const baseUrl = 'http://bctestnet1.xpxsirius.io:3000';
 
-final networkType = PublicTest;
+const networkType = publicTest;
 
 void main() async {
-  var config = new NewConfig(baseUrl, networkType);
+  final config = new Config(baseUrl, networkType);
 
   /// Creating a client instance
   /// xpx_chain_sdk uses the Dart's native HttpClient.
@@ -22,15 +22,15 @@ void main() async {
   /// example:
   /// 1- import 'package:http/browser_client.dart';
   /// 2- var client = NewClient(config, new BrowserClient());
-  var client = NewClient(config, null);
+  final client = ApiClient.fromConf(config, null);
 
-  var hash = "D5671C2872419DCD7700DCC06E71273A3CBA61F08F9DCE86EBBFF8C2C7B8F45A";
+  const hash = 'D5671C2872419DCD7700DCC06E71273A3CBA61F08F9DCE86EBBFF8C2C7B8F45A';
 
   try {
-    var result = await client.Transaction.GetTransaction(hash);
+    final result = await client.transaction.getTransaction(hash);
     print(result);
-  } catch (e) {
-    print("Exception when calling Transaction->GetTransaction: $e\n");
+  } on Exception catch (e) {
+    print('Exception when calling Transaction->GetTransaction: $e\n');
   }
 }
 ```
@@ -41,15 +41,15 @@ void main() async {
   - **TransactionIds** - identifiers of transaction to get info about
 
 ```dart
-  var txns = new TransactionIds();
-  txns.transactionIds.add("C0B0C87B76C9C8333F734EA5EA758B4C2144DC47F1AA62981931BAF489726333");
-  txns.transactionIds.add("BDD805FEAD00C53D114D670188046F3B0A12F9B1C2E6AF12FB8035FC9B0576EA");
+  final txns = new TransactionIds();
+  txns.transactionIds.add('C0B0C87B76C9C8333F734EA5EA758B4C2144DC47F1AA62981931BAF489726333');
+  txns.transactionIds.add('BDD805FEAD00C53D114D670188046F3B0A12F9B1C2E6AF12FB8035FC9B0576EA');
 
   try {
-    var result = await client.Transaction.GetTransactions(txns);
+    final result = await client.transaction.getTransactions(txns);
     print(result);
-  } catch (e) {
-    print("Exception when calling Transaction->GetTransactions: $e\n");
+  } on Exception catch (e) {
+    print('Exception when calling Transaction->GetTransactions: $e\n');
   }
 ```
 
