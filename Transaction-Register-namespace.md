@@ -50,15 +50,15 @@ void main() async {
   * **Parent namespace name** - parent namespace name
 
 ```dart
- var tx2 = new RegisterNamespaceTransaction.createSub(
+  final tx2 = new RegisterNamespaceTransaction.createSub(
       new Deadline(hours: 1),
-      "vensubnamespace",
+      'vensubnamespace',
       parentNamespace,
       networkType);
-  var stx2 = account.sign(tx2);
+  final stx2 = account.sign(tx2);
 
-  var restTx2 = await client.Transaction.AnnounceTransaction(stx2);
+  final restTx2 = await client.transaction.announceTransaction(stx2);
   print(restTx2);
-  print("Hash: ${stx2.hash}");
-  print("Signer: ${account.publicAccount.publicKey}");
+  print('Hash: ${stx2.hash}');
+  print('Signer: ${account.publicAccount.publicKey}');
 ```
