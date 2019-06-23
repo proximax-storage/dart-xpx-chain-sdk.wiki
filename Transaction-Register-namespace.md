@@ -21,7 +21,7 @@ void main() async {
   final account = Account.fromPrivateKey('07CC9EAB83D182AE036B1FADD5EE4A343E2CBFD965784D4CB28B6A9B6C582508', networkType);
 
   /// The namespace name.
-  const parentNamespace = 'dartname';
+  const parentNamespace = 'dartnamespace';
 
   /// Create a new transaction type RegisterNamespaceTransaction.
   /// type RootNamespace.
