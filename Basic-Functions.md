@@ -1,21 +1,21 @@
 ### Generates new Keypair
 
 ```dart
-import "package:xpx_crypto/xpx_crypto.dart";
+import 'package:xpx_crypto/xpx_crypto.dart';
 
 void main() {
   /// New KeyPair from PrivateKey Hex String
-  String skHex = "BB2B97D428832EFBA9816C62CC4911296EE3EE65DB19316D4AC1191028FE976C";
-  KeyPair kp = new KeyPair.fromHexString(skHex);
+  const String skHex = 'BB2B97D428832EFBA9816C62CC4911296EE3EE65DB19316D4AC1191028FE976C';
+  final KeyPair kp = new KeyPair.fromHexString(skHex);
 
-  print("privateKey: \"${kp.privateKey}\"\n");
-  print("publicKey: \"${kp.publicKey}\"\n");
+  print('privateKey: \"${kp.privateKey}\"\n');
+  print('publicKey: \"${kp.publicKey}\"\n');
 
   /// Creates a random key pair
-  KeyPair kp2 = new KeyPair.fromRandomKeyPair();
+  final KeyPair kp2 = new KeyPair.fromRandomKeyPair();
 
-  print("privateKey[02]: \"${kp2.privateKey}\"\n");
-  print("publicKey[02]: \"${kp2.publicKey}\"\n");
+  print('privateKey[02]: \"${kp2.privateKey}\"\n');
+  print('publicKey[02]: \"${kp2.publicKey}\"\n');
 }
 ```
 
@@ -35,11 +35,11 @@ import 'package:xpx_chain_sdk/xpx_sdk.dart';
 
 const networkType = publicTest;
 
-const publicKey = "37E95F604301545103E8AC3EFA5A40319DC05587B6192E9658052753356CDBB9";
+const publicKey = '37E95F604301545103E8AC3EFA5A40319DC05587B6192E9658052753356CDBB9';
 
 void main() async {
-  var address = new Address.fromPublicKey(publicKey, networkType);
-  print("Address: $address\n");
+  final address = new Address.fromPublicKey(publicKey, networkType);
+  print('Address: $address\n');
 }
 ```
 
@@ -59,13 +59,13 @@ import 'package:xpx_chain_sdk/xpx_sdk.dart';
 
 const networkType = publicTest;
 
-const privateKey = "1ACE45EAD3C2F0811D9F4355F35BF78483324975083BE4E503EA49DFFEA691A0";
+const privateKey = '1ACE45EAD3C2F0811D9F4355F35BF78483324975083BE4E503EA49DFFEA691A0';
 
 void main() async {
-  var account = new Account.fromPrivateKey(privateKey, networkType);
+  final account = new Account.fromPrivateKey(privateKey, networkType);
 
-  print("Address: ${account.publicAccount.address}\n");
-  print("PublicKey: \t${account.publicAccount.publicKey}");
-  print("PrivateKey: ${account.account.privateKey}\n");
+  print('Address: ${account.publicAccount.address}\n');
+  print('PublicKey: \t${account.publicAccount.publicKey}');
+  print('PrivateKey: ${account.account.privateKey}\n');
 }
 ```
