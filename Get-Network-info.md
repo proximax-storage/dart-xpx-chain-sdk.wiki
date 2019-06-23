@@ -3,12 +3,12 @@
 ```dart
 import 'package:xpx_chain_sdk/xpx_sdk.dart';
 
-const baseUrl = "http://bctestnet1.xpxsirius.io:3000";
+const baseUrl = 'http://bctestnet1.xpxsirius.io:3000';
 
-final networkType = PublicTest;
+const networkType = publicTest;
 
 void main() async {
-  var config = new NewConfig(baseUrl, networkType);
+  final config = Config(baseUrl, networkType);
 
   /// Creating a client instance
   /// xpx_chain_sdk uses the Dart's native HttpClient.
@@ -17,13 +17,13 @@ void main() async {
   /// example:
   /// 1- import 'package:http/browser_client.dart';
   /// 2- var client = NewClient(config, new BrowserClient());
-  var client = NewClient(config, null);
+  final client = ApiClient.fromConf(config, null);
 
   try {
-    var result = await client.Node.GetNodeInfo();
+    final result = await client.node.getNodeInfo();
     print(result);
-  } catch (e) {
-    print("Exception when calling Transaction->GetNodeInfo: $e\n");
+  } on Exception catch (e) {
+    print('Exception when calling Transaction->GetNodeInfo: $e\n');
   }
 }
 ```
@@ -31,10 +31,10 @@ void main() async {
 ### Get additional information about the application running on a node.
 
 ```dart
-  try {
-    var result = await client.Node.GetNodeTime();
+ try {
+    final result = await client.node.getNodeTime();
     print(result);
-  } catch (e) {
-    print("Exception when calling Transaction->GetNodeTime: $e\n");
+  } on Exception catch (e) {
+    print('Exception when calling Transaction->GetNodeTime: $e\n');
   }
 ```
