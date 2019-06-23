@@ -6,13 +6,13 @@
 ```dart
 import 'package:xpx_chain_sdk/xpx_sdk.dart';
 
-const baseUrl = "http://bcstage1.xpxsirius.io:3000";
+const baseUrl = 'http://bcstage1.xpxsirius.io:3000';
 
-final networkType = PublicTest;
+const networkType = publicTest;
 
 /// Simple Mosaic API request
 void main() async {
-  var config = new NewConfig(baseUrl, networkType);
+  final config = new Config(baseUrl, networkType);
 
   /// Creating a client instance
   /// xpx_chain_sdk uses the Dart's native HttpClient.
@@ -21,13 +21,13 @@ void main() async {
   /// example:
   /// 1- import 'package:http/browser_client.dart';
   /// 2- var client = NewClient(config, new BrowserClient());
-  var client = NewClient(config, null);
+  final client = ApiClient.fromConf(config, null);
 
   try {
-    var result = await client.Mosaic.GetMosaic(XpxMosaicId);
+    final result = await client.mosaic.getMosaic(xpxMosaicId);
     print(result);
-  } catch (e) {
-    print("Exception when calling Mosaic->GetMosaic: $e\n");
+  } on Exception catch (e){
+    print('Exception when calling Mosaic->GetMosaic: $e\n');
   }
 }
 ```
@@ -39,15 +39,14 @@ void main() async {
 
 ```dart
   MosaicIds Ids = new MosaicIds();
-  Ids.add(XpxMosaicId);
+  Ids.add(xpxMosaicId);
 
   try {
-    var result = await client.Mosaic.GetMosaics(Ids);
+    final result = await client.mosaic.getMosaics(Ids);
     print(result);
-  } catch (e) {
-    print("Exception when calling Mosaic->GetMosaics: $e\n");
-  }
-```
+  } on Exception catch (e) {
+    print('Exception when calling Mosaic->GetMosaics: $e\n');
+  }```
 
 ### Get readable names for a set of mosaics
 
@@ -56,12 +55,12 @@ void main() async {
 
 ```dart
   MosaicIds Ids = new MosaicIds();
-  Ids.add(XpxMosaicId);
-  
+  Ids.add(xpxMosaicId);
+
   try {
-    var result = await client.Mosaic.GetMosaicsName(Ids);
+    final result = await client.mosaic.getMosaicsName(Ids);
     print(result);
-  } catch (e) {
-    print("Exception when calling Mosaic->GetMosaicsName: $e\n");
+  } on Exception catch (e) {
+    print('Exception when calling Mosaic->getMosaicsName: $e\n');
   }
 ```
