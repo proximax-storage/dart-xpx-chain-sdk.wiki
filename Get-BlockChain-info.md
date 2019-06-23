@@ -3,13 +3,13 @@
 ```dart
 import 'package:xpx_chain_sdk/xpx_sdk.dart';
 
-const baseUrl = "http://54.255.178.204:3000";
+const baseUrl = 'http://54.255.178.204:3000';
 
-final networkType = PublicTest;
+const networkType = publicTest;
 
 /// Simple BlockChain API request
 void main() async {
-  var config = new NewConfig(baseUrl, networkType);
+  final config = new Config(baseUrl, networkType);
 
   /// Creating a client instance
   /// xpx_chain_sdk uses the Dart's native HttpClient.
@@ -18,13 +18,13 @@ void main() async {
   /// example:
   /// 1- import 'package:http/browser_client.dart';
   /// 2- var client = NewClient(config, new BrowserClient());
-  var client = NewClient(config, null);
+  final client = ApiClient.fromConf(config, null);
 
   try {
-    var result = await client.BlockChain.GetBlockchainHeight();
+    final result = await client.blockChain.getBlockchainHeight();
     print(result);
-  } catch (e) {
-    print("Exception when calling BlockChain->GetBlockchainHeight: $e\n");
+  } on Exception catch (e) {
+    print('Exception when calling BlockChain->GetBlockchainHeight: $e\n');
   }
 }
 ```
@@ -36,11 +36,11 @@ void main() async {
 
 ```dart
   try {
-    var height = BigInt.from(1);
-    var result = await client.BlockChain.GetBlockByHeight(height);
+    final height = BigInt.from(1);
+    final result = await client.blockChain.getBlockByHeight(height);
     print(result);
-  } catch (e) {
-    print("Exception when calling BlockChain->GetBlockByHeight: $e\n");
+  } on Exception catch (e) {
+    print('Exception when calling BlockChain->GetBlockByHeight: $e\n');
   }
 ```
 
@@ -52,13 +52,13 @@ void main() async {
 
 ```dart
   final height = BigInt.from(1);
-  final limit = BigInt.from(50);
+  const limit = 50;
   try {
-    var result =
-        await client.BlockChain.GetBlocksByHeightWithLimit(height, limit);
+    final result =
+    await client.blockChain.getBlocksByHeightWithLimit(height, limit);
     print(result);
-  } catch (e) {
-    print("Exception when calling BlockChain->GetBlocksByHeightWithLimit: $e\n");
+  } on Exception catch (e) {
+    print('Exception when calling BlockChain->GetBlocksByHeightWithLimit: $e\n');
   }
 ```
 
@@ -68,12 +68,13 @@ void main() async {
   - **Height** - height of block to get transactions from
 
 ```dart
- try {
-    var result =
-    await client.BlockChain.GetBlockTransactions(height);
+  final height = BigInt.from(1);
+  try {
+    final result =
+    await client.blockChain.getBlockTransactions(height);
     print(result);
-  } catch (e) {
-    print("Exception when calling BlockChain->GetBlockTransactions: $e\n");
+  } on Exception catch (e) {
+    print('Exception when calling BlockChain->GetBlockTransactions: $e\n');
   }
 ```
 
@@ -81,10 +82,10 @@ void main() async {
 
 ```dart
   try {
-    var result = await client.BlockChain.GetDiagnosticStorage();
+    final result = await client.blockChain.getDiagnosticStorage();
     print(result);
-  } catch (e) {
-    print("Exception when calling BlockChain->GetDiagnosticStorage: $e\n");
+  } on Exception catch (e) {
+    print('Exception when calling BlockChain->GetDiagnosticStorage: $e\n');
   }
 ```
 
@@ -92,9 +93,9 @@ void main() async {
 
 ```dart
   try {
-    var result = await client.BlockChain.GetBlockchainScore();
+    final result = await client.blockChain.getBlockchainScore();
     print(result);
-  } catch (e) {
-    print("Exception when calling BlockChain->GetBlockchainScore: $e\n");
+  } on Exception catch (e) {
+    print('Exception when calling BlockChain->GetBlockchainScore: $e\n');
   }
 ```
