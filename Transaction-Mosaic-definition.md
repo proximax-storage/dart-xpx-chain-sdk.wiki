@@ -53,8 +53,8 @@ void main() async {
 
   final stx = account.sign(mosaicDefinition);
 
-  final restTx2 = await client.transaction.announceTransaction(stx);
-  print(restTx2);
+  final restTx = await client.transaction.announceTransaction(stx);
+  print(restTx);
   print('Hash: ${stx.hash}');
   print('Signer: ${account.publicAccount.publicKey}');
 }
