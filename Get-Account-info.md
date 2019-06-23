@@ -8,12 +8,12 @@ Returns AccountInfo for an account.
 ```dart
 import 'package:xpx_chain_sdk/xpx_sdk.dart';
 
-const baseUrl = "http://bctestnet1.xpxsirius.io:3000";
+const baseUrl = 'http://bctestnet1.xpxsirius.io:3000';
 
-const networkType = PublicTest;
+const networkType = publicTest;
 
 void main() async {
-  var config = new NewConfig(baseUrl, networkType);
+  final config = Config(baseUrl, networkType);
 
   /// Creating a client instance
   /// xpx_chain_sdk uses the Dart's native HttpClient.
@@ -22,16 +22,16 @@ void main() async {
   /// example:
   /// 1- import 'package:http/browser_client.dart';
   /// 2- var client = NewClient(config, new BrowserClient());
-  var client = NewClient(config, null);
+  final client = ApiClient.fromConf(config, null);
 
   /// Create an Address from a given public key.
-  var address = new Address.fromPublicKey("95DE2FFDCC397BB9688DA28A18A70FDD23F4CE2EF4240A4A7B6BAF5DFA07E5DC", networkType);
+  final address = new Address.fromPublicKey('95DE2FFDCC397BB9688DA28A18A70FDD23F4CE2EF4240A4A7B6BAF5DFA07E5DC', networkType);
 
   try {
-    var result = await client.Account.GetAccountInfo(address);
+    final result = await client.account.getAccountInfo(address);
     print(result);
-  } catch (e) {
-    print("Exception when calling Account->GetAccountInfo: $e\n");
+  } on Exception catch (e) {
+    print('Exception when calling Account->GetAccountInfo: $e\n');
   }
 }
 ```
@@ -44,19 +44,19 @@ Returns AccountInfo for multiple accounts.
   - **Addresses() Object** - addresses to get info from
 
 ``` dart
-  var addressOne = new Address.fromPublicKey("95DE2FFDCC397BB9688DA28A18A70FDD23F4CE2EF4240A4A7B6BAF5DFA07E5DC", networkType);
+   final addressOne = new Address.fromPublicKey('95DE2FFDCC397BB9688DA28A18A70FDD23F4CE2EF4240A4A7B6BAF5DFA07E5DC', networkType);
 
-  var addressTwo = new Address.fromPublicKey("C64FA80DB046F488CC1C480454834D4CAE8284DDC14D6E93332AD02E345FF2C5", networkType);
+  final addressTwo = new Address.fromPublicKey('C64FA80DB046F488CC1C480454834D4CAE8284DDC14D6E93332AD02E345FF2C5', networkType);
 
- var adds = new Addresses();
-  adds.addresses.add(addressOne.address);
-  adds.addresses.add(addressTwo.address);
+  final adds = <String>[];
+  adds.add(addressOne.address);
+  adds.add(addressTwo.address);
 
   try {
-    var result = await client.Account.GetAccountsInfo(adds);
+    final result = await client.account.getAccountsInfo(adds);
     print(result);
-  } catch (e) {
-    print("Exception when calling Account->GetAccountsInfo: $e\n");
+  } on Exception catch (e) {
+    print('Exception when calling Account->GetAccountsInfo: $e\n');
   }
 ```
 
@@ -68,13 +68,13 @@ Gets an list of confirmed transaction for which an account is signer or recipien
 
 ``` dart
 /// Create an Address from a given public key.
-  var addressOne = new PublicAccount.fromPublicKey("95DE2FFDCC397BB9688DA28A18A70FDD23F4CE2EF4240A4A7B6BAF5DFA07E5DC", networkType);
+  final addressOne = new PublicAccount.fromPublicKey('95DE2FFDCC397BB9688DA28A18A70FDD23F4CE2EF4240A4A7B6BAF5DFA07E5DC', networkType);
 
   try {
-    var result = await client.Account.Transactions(addressOne);
+    final result = await client.account.transactions(addressOne);
     print(result);
-  } catch (e) {
-    print("Exception when calling Account->Transactions: $e\n");
+  } on Exception catch (e) {
+    print('Exception when calling Account->Transactions: $e\n');
   }
 ```
 
@@ -87,13 +87,13 @@ A transaction is said to be incoming regarding an account if the account is the 
   - **Public Account** - account to get incoming transactions associated.
 
 ``` dart
-  var addressOne = new PublicAccount.fromPublicKey("95DE2FFDCC397BB9688DA28A18A70FDD23F4CE2EF4240A4A7B6BAF5DFA07E5DC", networkType);
+  final addressOne = new PublicAccount.fromPublicKey('95DE2FFDCC397BB9688DA28A18A70FDD23F4CE2EF4240A4A7B6BAF5DFA07E5DC', networkType);
 
   try {
-    var result = await client.Account.IncomingTransactions(addressOne);
+    final result = await client.account.incomingTransactions(addressOne);
     print(result);
-  } catch (e) {
-    print("Exception when calling Account->IncomingTransactions: $e\n");
+  } on Exception catch (e) {
+    print('Exception when calling Account->IncomingTransactions: $e\n');
   }
 ```
 
@@ -106,13 +106,13 @@ A transaction is said to be outgoing egarding an account if the account is the s
   - **Public Account** - account to get outgoing transactions associated.
 
 ``` dart
-  var addressOne = new PublicAccount.fromPublicKey("95DE2FFDCC397BB9688DA28A18A70FDD23F4CE2EF4240A4A7B6BAF5DFA07E5DC", networkType);
+  final addressOne = new PublicAccount.fromPublicKey('95DE2FFDCC397BB9688DA28A18A70FDD23F4CE2EF4240A4A7B6BAF5DFA07E5DC', networkType);
 
   try {
-    var result = await client.Account.OutgoingTransactions(addressOne);
+    var result = await client.account.outgoingTransactions(addressOne);
     print(result);
-  } catch (e) {
-    print("Exception when calling Account->OutgoingTransactions: $e\n");
+  } on Exception catch (e) {
+    print('Exception when calling Account->OutgoingTransactions: $e\n');
   }
 ```
 
@@ -125,12 +125,12 @@ receiver and which have not yet been included in a block.
   - **Public Account** - account to get unconfirmed transactions associated.
 
 ``` dart
-  var addressOne = new PublicAccount.fromPublicKey("95DE2FFDCC397BB9688DA28A18A70FDD23F4CE2EF4240A4A7B6BAF5DFA07E5DC", networkType);
+  final addressOne = new PublicAccount.fromPublicKey('95DE2FFDCC397BB9688DA28A18A70FDD23F4CE2EF4240A4A7B6BAF5DFA07E5DC', networkType);
 
   try {
-    var result = await client.Account.UnconfirmedTransactions(addressOne);
+    final result = await client.account.unconfirmedTransactions(addressOne);
     print(result);
-  } catch (e) {
-    print("Exception when calling Account->UnconfirmedTransactions: $e\n");
+  } on Exception catch (e) {
+    print('Exception when calling Account->UnconfirmedTransactions: $e\n');
   }
 ```
