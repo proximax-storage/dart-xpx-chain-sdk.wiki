@@ -23,33 +23,37 @@ void main() async {
   final client = ApiClient.fromConf(config, null);
 
   /// Create an Account from a given Private key.
-  final account = Account.fromPrivateKey('52BFDA0BDC6456ECAF78B8D2046A8ECB1D951B5BB95EE37165627959DD7C029E', networkType);
+  final account = Account.fromPrivateKey(
+      '1ACE45EAD3C2F0811D9F4355F35BF78483324975083BE4E503EA49DFFEA691A0',
+      networkType);
 
   /// Create an Address from a given Public key.
-  final recipient = Address.fromPublicKey('A19FCEBC0EDC3A862E81640B410EFAF2F67D8F22E43350EC9F03BFA35544ABB3', networkType);
+  final recipient = Address.fromPublicKey(
+      '68f50e10e5b8be2b7e9ddb687a667d6e94dd55fe02b4aed8195f51f9a242558c',
+      networkType);
 
   final deadline = Deadline(hours: 1);
 
-  /// Create a new transaction type transfer
+  /// Create a  transaction type transfer
   final ttxOne = TransferTransaction(
-    // The maximum amount of time to include the transaction in the blockchain.
+      // The maximum amount of time to include the transaction in the blockchain.
       deadline,
       // The Address of the recipient account.
       recipient,
       // The List of mosaic to be sent.
       [xpx(52)],
       // The transaction message of 1024 characters.
-      new Message.plainMessage('From ProximaX Dart SDK UNO'),
+      Message.plainMessage('From ProximaX Dart SDK UNO'),
       networkType);
 
-  /// Create a new transaction type transfer
+  /// Create a  transaction type transfer
   final ttxTwo = TransferTransaction(
-    // The maximum amount of time to include the transaction in the blockchain.
+      // The maximum amount of time to include the transaction in the blockchain.
       deadline,
       // The Address of the recipient account.
       recipient,
       // The List of mosaic to be sent.
-      [xpx(28)],
+      [xpxRelative(15)],
       // The transaction message of 1024 characters.
       Message.plainMessage('From ProximaX Dart SDK DOS'),
       networkType);
@@ -58,11 +62,12 @@ void main() async {
   ttxTwo.toAggregate = account.publicAccount;
 
   // Create Aggregate complete transaction.
-  final aggregateTransaction = AggregateTransaction(deadline, [ttxOne, ttxTwo], networkType);
+  final aggregateTransaction =
+      AggregateTransaction.complete(deadline, [ttxOne, ttxTwo], networkType);
 
   final stx = account.sign(aggregateTransaction);
 
-  final restTx = await client.transaction.announceTransaction(stx);
+  final restTx = await client.transaction.announce(stx);
   print(restTx);
   print('Hash: ${stx.hash}');
   print('Signer: ${account.publicAccount.publicKey}');
