@@ -3,12 +3,9 @@
 ```dart
 import 'package:xpx_chain_sdk/xpx_sdk.dart';
 
-const baseUrl = 'http://bctestnet1.xpxsirius.io:3000';
-
-const networkType = publicTest;
-
+/// Simple Node API request
 void main() async {
-  final config = Config(baseUrl, networkType);
+  const baseUrl = 'http://bctestnet2.brimstone.xpxsirius.io:3000';
 
   /// Creating a client instance
   /// xpx_chain_sdk uses the Dart's native HttpClient.
@@ -16,14 +13,15 @@ void main() async {
   /// the one which comes from dart:io or the BrowserClient
   /// example:
   /// 1- import 'package:http/browser_client.dart';
-  /// 2- var client = NewClient(config, new BrowserClient());
-  final client = ApiClient.fromConf(config, null);
+  /// 2- var client = newClient(config,  BrowserClient());
+  final client = SiriusClient.fromUrl(baseUrl, null);
 
+  /// Get the node information.
   try {
-    final result = await client.node.getNodeInfo();
+    final result = await client.network.getNetworkType();
     print(result);
   } on Exception catch (e) {
-    print('Exception when calling Transaction->GetNodeInfo: $e\n');
+    print('Exception when calling Network->GetNetworkType: $e\n');
   }
 }
 ```
@@ -31,10 +29,10 @@ void main() async {
 ### Get additional information about the application running on a node.
 
 ```dart
- try {
+  try {
     final result = await client.node.getNodeTime();
     print(result);
   } on Exception catch (e) {
-    print('Exception when calling Transaction->GetNodeTime: $e\n');
+    print('Exception when calling Node->GetNodeTime: $e\n');
   }
 ```
