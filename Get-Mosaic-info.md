@@ -6,13 +6,9 @@
 ```dart
 import 'package:xpx_chain_sdk/xpx_sdk.dart';
 
-const baseUrl = 'http://bcstage1.xpxsirius.io:3000';
-
-const networkType = publicTest;
-
 /// Simple Mosaic API request
 void main() async {
-  final config = new Config(baseUrl, networkType);
+  const baseUrl = 'http://bctestnet2.brimstone.xpxsirius.io:3000';
 
   /// Creating a client instance
   /// xpx_chain_sdk uses the Dart's native HttpClient.
@@ -20,13 +16,16 @@ void main() async {
   /// the one which comes from dart:io or the BrowserClient
   /// example:
   /// 1- import 'package:http/browser_client.dart';
-  /// 2- var client = NewClient(config, new BrowserClient());
-  final client = ApiClient.fromConf(config, null);
+  /// 2- var client = newClient(config,  BrowserClient());
+  final client = SiriusClient.fromUrl(baseUrl, null);
 
+  final mosaicId = MosaicId.fromHex('13bfc518e40549d7');
+
+  /// Gets the mosaic definition for a given mosaicId.
   try {
-    final result = await client.mosaic.getMosaic(xpxMosaicId);
+    final result = await client.mosaic.getMosaic(mosaicId);
     print(result);
-  } on Exception catch (e){
+  } on Exception catch (e) {
     print('Exception when calling Mosaic->GetMosaic: $e\n');
   }
 }
@@ -38,15 +37,15 @@ void main() async {
   - **MosaicIds** - mosaics identifiers to get info about
 
 ```dart
-  MosaicIds Ids = new MosaicIds();
-  Ids.add(xpxMosaicId);
+  final mosaicId = MosaicId.fromHex('13bfc518e40549d7');
 
   try {
-    final result = await client.mosaic.getMosaics(Ids);
+    final result = await client.mosaic.getMosaics([mosaicId]);
     print(result);
   } on Exception catch (e) {
     print('Exception when calling Mosaic->GetMosaics: $e\n');
-  }```
+  }
+```
 
 ### Get readable names for a set of mosaics
 
@@ -54,13 +53,10 @@ void main() async {
   - **MosaicIds** - mosaics identifiers to get info about
 
 ```dart
-  MosaicIds Ids = new MosaicIds();
-  Ids.add(xpxMosaicId);
-
   try {
-    final result = await client.mosaic.getMosaicsName(Ids);
+    final result = await client.mosaic.getMosaicsName([mosaicId]);
     print(result);
   } on Exception catch (e) {
-    print('Exception when calling Mosaic->getMosaicsName: $e\n');
+    print('Exception when calling Mosaic->GetMosaicsName: $e\n');
   }
 ```
