@@ -3,17 +3,14 @@
 - Following parameters required:
   - **Transaction ID or hash** - identifier of transaction to get info about
     - Example transaction id: "5CF46C702596980001434443"
-    - Example transaction hash: "D5671C2872419DCD7700DCC06E71273A3CBA61F08F9DCE86EBBFF8C2C7B8F45A"
+    - Example transaction hash: "B090128A7D4D2C317B964C6951C0CD7C48899A40C5F936221159A288E4C77B93"
 
 ```dart
 import 'package:xpx_chain_sdk/xpx_sdk.dart';
 
-const baseUrl = 'http://bctestnet1.xpxsirius.io:3000';
-
-const networkType = publicTest;
-
+/// Simple Transactions API request
 void main() async {
-  final config = new Config(baseUrl, networkType);
+  const baseUrl = 'http://bctestnet2.brimstone.xpxsirius.io:3000';
 
   /// Creating a client instance
   /// xpx_chain_sdk uses the Dart's native HttpClient.
@@ -21,13 +18,14 @@ void main() async {
   /// the one which comes from dart:io or the BrowserClient
   /// example:
   /// 1- import 'package:http/browser_client.dart';
-  /// 2- var client = NewClient(config, new BrowserClient());
-  final client = ApiClient.fromConf(config, null);
+  /// 2- var client = newClient(config,  BrowserClient());
+  final client = SiriusClient.fromUrl(baseUrl, null);
 
-  const hash = 'D5671C2872419DCD7700DCC06E71273A3CBA61F08F9DCE86EBBFF8C2C7B8F45A';
+  const hashOne = 'B090128A7D4D2C317B964C6951C0CD7C48899A40C5F936221159A288E4C77B93';
 
   try {
-    final result = await client.transaction.getTransaction(hash);
+    /// Get a transaction information given a transactionId or hash.
+    final result = await client.transaction.getTransaction(hashOne);
     print(result);
   } on Exception catch (e) {
     print('Exception when calling Transaction->GetTransaction: $e\n');
@@ -41,12 +39,11 @@ void main() async {
   - **TransactionIds** - identifiers of transaction to get info about
 
 ```dart
-  final txns = new TransactionIds();
-  txns.transactionIds.add('C0B0C87B76C9C8333F734EA5EA758B4C2144DC47F1AA62981931BAF489726333');
-  txns.transactionIds.add('BDD805FEAD00C53D114D670188046F3B0A12F9B1C2E6AF12FB8035FC9B0576EA');
-
+  const hashOne = 'B090128A7D4D2C317B964C6951C0CD7C48899A40C5F936221159A288E4C77B93';
+  const hashTwo = 'FF91ABCF52C042A77F0B35BD6E629A0E8932839FC1D23A894B4F8642211A0F21';
   try {
-    final result = await client.transaction.getTransactions(txns);
+    /// Get a List of [Transaction] information for a given List of transactionIds.
+    final result = await client.transaction.getTransactions([hashOne,hashTwo]);
     print(result);
   } on Exception catch (e) {
     print('Exception when calling Transaction->GetTransactions: $e\n');
