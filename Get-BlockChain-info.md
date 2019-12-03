@@ -3,13 +3,9 @@
 ```dart
 import 'package:xpx_chain_sdk/xpx_sdk.dart';
 
-const baseUrl = 'http://54.255.178.204:3000';
-
-const networkType = publicTest;
-
 /// Simple BlockChain API request
 void main() async {
-  final config = new Config(baseUrl, networkType);
+  const baseUrl = 'http://bctestnet2.brimstone.xpxsirius.io:3000';
 
   /// Creating a client instance
   /// xpx_chain_sdk uses the Dart's native HttpClient.
@@ -17,14 +13,15 @@ void main() async {
   /// the one which comes from dart:io or the BrowserClient
   /// example:
   /// 1- import 'package:http/browser_client.dart';
-  /// 2- var client = NewClient(config, new BrowserClient());
-  final client = ApiClient.fromConf(config, null);
+  /// 2- var client = newClient(config,  BrowserClient());
+  final client = SiriusClient.fromUrl(baseUrl, null);
 
+  /// Get the current height of the chain.
   try {
     final result = await client.blockChain.getBlockchainHeight();
     print(result);
   } on Exception catch (e) {
-    print('Exception when calling BlockChain->GetBlockchainHeight: $e\n');
+    print('Exception when calling BlockChain->GetBlockByHeight: $e\n');
   }
 }
 ```
@@ -53,12 +50,14 @@ void main() async {
 ```dart
   final height = BigInt.from(1);
   const limit = 50;
+
   try {
     final result =
-    await client.blockChain.getBlocksByHeightWithLimit(height, limit);
+        await client.blockChain.getBlocksByHeightWithLimit(height, limit);
     print(result);
   } on Exception catch (e) {
-    print('Exception when calling BlockChain->GetBlocksByHeightWithLimit: $e\n');
+    print(
+        'Exception when calling BlockChain->GetBlocksByHeightWithLimit: $e\n');
   }
 ```
 
@@ -68,13 +67,12 @@ void main() async {
   - **Height** - height of block to get transactions from
 
 ```dart
-  final height = BigInt.from(1);
   try {
-    final result =
-    await client.blockChain.getBlockTransactions(height);
+    final height = BigInt.from(1);
+    final result = await client.blockChain.getBlockByHeight(height);
     print(result);
   } on Exception catch (e) {
-    print('Exception when calling BlockChain->GetBlockTransactions: $e\n');
+    print('Exception when calling BlockChain->GetBlockByHeight: $e\n');
   }
 ```
 
