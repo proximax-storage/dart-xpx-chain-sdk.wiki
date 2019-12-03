@@ -53,6 +53,8 @@ void main() async {
   - **MosaicIds** - mosaics identifiers to get info about
 
 ```dart
+  final mosaicId = MosaicId.fromHex('13bfc518e40549d7');
+
   try {
     final result = await client.mosaic.getMosaicsName([mosaicId]);
     print(result);
