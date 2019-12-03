@@ -6,13 +6,9 @@
 ```dart
 import 'package:xpx_chain_sdk/xpx_sdk.dart';
 
-const baseUrl = "http://bctestnet1.xpxsirius.io:3000";
-
-final networkType = PublicTest;
-
 /// Simple Namespace API request
 void main() async {
-  var config = new NewConfig(baseUrl, networkType);
+  const baseUrl = 'http://bctestnet2.brimstone.xpxsirius.io:3000';
 
   /// Creating a client instance
   /// xpx_chain_sdk uses the Dart's native HttpClient.
@@ -20,17 +16,17 @@ void main() async {
   /// the one which comes from dart:io or the BrowserClient
   /// example:
   /// 1- import 'package:http/browser_client.dart';
-  /// 2- var client = NewClient(config, new BrowserClient());
-  var client = NewClient(config, null);
+  /// 2- var client = newClient(config,  BrowserClient());
+  final client = SiriusClient.fromUrl(baseUrl, null);
 
-  var nsId = NewNamespaceIdFromName("dart");
+  final nsId = NamespaceId.fromName('prx');
 
   /// Generate Id from namespaceName
   try {
-    var result = await client.Namespace.GetNamespace(nsId);
+    final result = await client.namespace.getNamespace(nsId);
     print(result);
-  } catch (e) {
-    print("Exception when calling Namespace->GetNamespace: $e\n");
+  } on Exception catch (e) {
+    print('Exception when calling Namespace->GetNamespace: $e\n');
   }
   print('\n');
 }
@@ -46,15 +42,15 @@ void main() async {
   - **nsId** - TODO
 
 ```dart
-  var address = new Address.fromPublicKey("B4F12E7C9F6946091E2CB8B6D3A12B50D17CCBBF646386EA27CE2946A7423DCF", networkType);
+  final address = Address.fromPublicKey('93C3B9075649F59BD88573ADC55B8915B12390A47C76F0C45F362ED0800BE237',
+      networkType);
 
   try {
-    var result = await client.Namespace.GetNamespacesFromAccount(address);
+    final result = await client.namespace.getNamespacesFromAccount(address);
     print(result);
-  } catch (e) {
-    print("Exception when calling Namespace->GetNamespacesFromAccount: $e\n");
+  } on Exception catch (e) {
+    print('Exception when calling Namespace->GetNamespacesFromAccount: $e\n');
   }
-  print('\n');
 ```
 
 ### Get namespace infos for a given list of addresses
@@ -63,16 +59,15 @@ void main() async {
   - **Addresses** - addresses of accounts to get namespaces from
 
 ```dart
-  var d = new Addresses();
-  d.addresses.add(address.address);
+  final address = Address.fromPublicKey('93C3B9075649F59BD88573ADC55B8915B12390A47C76F0C45F362ED0800BE237',
+      networkType);
 
   try {
-    var result = await client.Namespace.GetNamespacesFromAccounts(d);
+    final result = await client.namespace.getNamespacesFromAccounts([address]);
     print(result);
-  } catch (e) {
-    print("Exception when calling Namespace->GetNamespacesFromAccounts: $e\n");
+  } on Exception catch (e) {
+    print('Exception when calling Namespace->GetNamespacesFromAccounts: $e\n');
   }
-  print('\n');
 ```
 
 ### Get readable names for a set of namespaces
@@ -81,13 +76,13 @@ void main() async {
   - **NamespaceIds** - namespace identifiers to get info about
 
 ```dart
-  var nsIds = new NamespaceIds();
-  nsIds.namespaceIds.add(nsId);
+  final address = Address.fromPublicKey('93C3B9075649F59BD88573ADC55B8915B12390A47C76F0C45F362ED0800BE237',
+      networkType);
 
   try {
-    var result = await client.Namespace.GetNamespacesNames(nsIds);
+    final result = await client.namespace.getNamespacesNames([nsId]);
     print(result);
-  } catch (e) {
-    print("Exception when calling Namespace->GetNamespacesNames: $e\n");
+  } on Exception catch (e) {
+    print('Exception when calling Namespace->GetNamespacesNames: $e\n');
   }
 ```
