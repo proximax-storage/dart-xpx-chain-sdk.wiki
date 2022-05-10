@@ -1,6 +1,7 @@
 ### Generates new Keypair
 
 ```dart
+import 'package:convert/convert.dart';
 import 'package:xpx_crypto/xpx_crypto.dart';
 
 void main() {
