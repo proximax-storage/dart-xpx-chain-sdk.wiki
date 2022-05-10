@@ -6,16 +6,16 @@ import 'package:xpx_crypto/xpx_crypto.dart';
 void main() {
   /// New KeyPair from PrivateKey Hex String
   const String skHex = 'BB2B97D428832EFBA9816C62CC4911296EE3EE65DB19316D4AC1191028FE976C';
-  final KeyPair kp = new KeyPair.fromHexString(skHex);
+  final KeyPair kp = new KeyPair.fromPrivateKey(skHex);
 
-  print('privateKey: \"${kp.privateKey}\"\n');
-  print('publicKey: \"${kp.publicKey}\"\n');
+  print('publicKey: \"${hex.encode(kp.publicKey)}\"\n');
+  print('privateKey: \"${hex.encode(kp.secretKey)}\"\n');
 
   /// Creates a random key pair
-  final KeyPair kp2 = new KeyPair.fromRandomKeyPair();
+  final KeyPair kp2 = new KeyPair.random();
 
-  print('privateKey[02]: \"${kp2.privateKey}\"\n');
-  print('publicKey[02]: \"${kp2.publicKey}\"\n');
+  print('privateKey[02]: \"${hex.encode(kp2.secretKey)}\"\n');
+  print('publicKey[02]: \"${hex.encode(kp2.publicKey)}\"\n');
 }
 ```
 
