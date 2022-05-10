@@ -4,16 +4,16 @@
 import 'package:convert/convert.dart';
 import 'package:xpx_crypto/xpx_crypto.dart';
 
-void main() {
+void main() async{
   /// New KeyPair from PrivateKey Hex String
   const String skHex = 'BB2B97D428832EFBA9816C62CC4911296EE3EE65DB19316D4AC1191028FE976C';
-  final KeyPair kp = new KeyPair.fromPrivateKey(skHex);
+  final KeyPair kp = await KeyPair.fromPrivateKey(skHex);
 
   print('publicKey: \"${hex.encode(kp.publicKey)}\"\n');
   print('privateKey: \"${hex.encode(kp.secretKey)}\"\n');
 
   /// Creates a random key pair
-  final KeyPair kp2 = new KeyPair.random();
+  final KeyPair kp2 = await KeyPair.random();
 
   print('privateKey[02]: \"${hex.encode(kp2.secretKey)}\"\n');
   print('publicKey[02]: \"${hex.encode(kp2.publicKey)}\"\n');
