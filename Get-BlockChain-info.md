@@ -3,19 +3,19 @@
 ```dart
 import 'package:xpx_chain_sdk/xpx_sdk.dart';
 
+const baseUrl = 'http://bctestnet3.brimstone.xpxsirius.io:3000';
+
+/// Creating a client instance
+/// xpx_chain_sdk uses the Dart's native HttpClient.
+/// Depending on the platform, you may want to use either
+/// the one which comes from dart:io or the BrowserClient
+/// example:
+/// 1- import 'package:http/browser_client.dart';
+/// 2- var client = newClient(config,  BrowserClient());
+final client = SiriusClient.fromUrl(baseUrl, null);
+
 /// Simple BlockChain API request
 void main() async {
-  const baseUrl = 'http://bctestnet2.brimstone.xpxsirius.io:3000';
-
-  /// Creating a client instance
-  /// xpx_chain_sdk uses the Dart's native HttpClient.
-  /// Depending on the platform, you may want to use either
-  /// the one which comes from dart:io or the BrowserClient
-  /// example:
-  /// 1- import 'package:http/browser_client.dart';
-  /// 2- var client = newClient(config,  BrowserClient());
-  final client = SiriusClient.fromUrl(baseUrl, null);
-
   /// Get the current height of the chain.
   try {
     final result = await client.blockChain.getBlockchainHeight();
@@ -29,11 +29,11 @@ void main() async {
 ### Get BlockInfo for a given block height
 
 - Following parameters required:
-  - **Height** - height of block to get info from
+  - **Height** - height of block to get info from in Uint64
 
 ```dart
   try {
-    final height = BigInt.from(1);
+    final height = Uint64.fromInt(1);
     final result = await client.blockChain.getBlockByHeight(height);
     print(result);
   } on Exception catch (e) {
@@ -44,11 +44,11 @@ void main() async {
 ### Get an list of BlockInfo for a given block height and limit
 
 - Following parameters required:
-  - **Height** - height of block to get info from
-  - **Limit** - how many block infos to return
+  - **Height** - height of block to get info from in Uint64
+  - **Limit** - how many block infos to return starting from height
 
 ```dart
-  final height = BigInt.from(1);
+  final height = 1;
   const limit = 50;
 
   try {
@@ -64,15 +64,15 @@ void main() async {
 ### Get transactions from a block
 
 - Following parameters required:
-  - **Height** - height of block to get transactions from
+  - **Height** - height of block to get transactions from in Uint64
 
 ```dart
+  final height = Uint64.fromInt(1);
   try {
-    final height = BigInt.from(1);
-    final result = await client.blockChain.getBlockByHeight(height);
+    final result = await client.blockChain.getBlockTransactions(height);
     print(result);
   } on Exception catch (e) {
-    print('Exception when calling BlockChain->GetBlockByHeight: $e\n');
+    print('Exception when calling BlockChain->GetBlockTransactions: $e\n');
   }
 ```
 
