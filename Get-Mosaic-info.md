@@ -6,19 +6,19 @@
 ```dart
 import 'package:xpx_chain_sdk/xpx_sdk.dart';
 
+const baseUrl = 'http://bctestnet3.brimstone.xpxsirius.io:3000';
+
+/// Creating a client instance
+/// xpx_chain_sdk uses the Dart's native HttpClient.
+/// Depending on the platform, you may want to use either
+/// the one which comes from dart:io or the BrowserClient
+/// example:
+/// 1- import 'package:http/browser_client.dart';
+/// 2- var client = newClient(config,  BrowserClient());
+final client = SiriusClient.fromUrl(baseUrl, null);
+
 /// Simple Mosaic API request
 void main() async {
-  const baseUrl = 'http://bctestnet2.brimstone.xpxsirius.io:3000';
-
-  /// Creating a client instance
-  /// xpx_chain_sdk uses the Dart's native HttpClient.
-  /// Depending on the platform, you may want to use either
-  /// the one which comes from dart:io or the BrowserClient
-  /// example:
-  /// 1- import 'package:http/browser_client.dart';
-  /// 2- var client = newClient(config,  BrowserClient());
-  final client = SiriusClient.fromUrl(baseUrl, null);
-
   final mosaicId = MosaicId.fromHex('13bfc518e40549d7');
 
   /// Gets the mosaic definition for a given mosaicId.
@@ -34,7 +34,7 @@ void main() async {
 ### Get information for list of mosaics
 
 - Following parameters required:
-  - **MosaicIds** - mosaics identifiers to get info about
+  - **List of MosaicIds** - mosaics identifiers to get info about
 
 ```dart
   final mosaicId = MosaicId.fromHex('13bfc518e40549d7');
@@ -50,7 +50,7 @@ void main() async {
 ### Get readable names for a set of mosaics
 
 - Following parameters required:
-  - **MosaicIds** - mosaics identifiers to get info about
+  - **List of MosaicIds** - mosaics identifiers to get info about
 
 ```dart
   final mosaicId = MosaicId.fromHex('13bfc518e40549d7');
