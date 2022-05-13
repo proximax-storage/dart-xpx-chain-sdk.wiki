@@ -12,38 +12,36 @@ owner. If valid, it will be included in a block.
 ```dart
 import 'package:xpx_chain_sdk/xpx_sdk.dart';
 
-const baseUrl = 'http://bctestnet2.brimstone.xpxsirius.io:3000';
+const baseUrl = 'http://bctestnet3.brimstone.xpxsirius.io:3000';
 
-const networkType = publicTest;
+/// Creating a client instance
+/// xpx_chain_sdk uses the Dart's native HttpClient.
+/// Depending on the platform, you may want to use either
+/// the one which comes from dart:io or the BrowserClient
+/// example:
+/// 1- import 'package:http/browser_client.dart';
+/// 2- var client = newClient(config,  BrowserClient());
+final client = SiriusClient.fromUrl(baseUrl, null);
 
 /// Simple Account API AnnounceTransaction
 void main() async {
-
-  /// Creating a client instance
-  /// xpx_chain_sdk uses the Dart's native HttpClient.
-  /// Depending on the platform, you may want to use either
-  /// the one which comes from dart:io or the BrowserClient
-  /// example:
-  /// 1- import 'package:http/browser_client.dart';
-  /// 2- var client = newClient(config,  BrowserClient());
-  final client = SiriusClient.fromUrl(baseUrl, null);
-
+  final networkType = await client.networkType;
   final generationHash = await client.generationHash;
 
   final deadline = Deadline(hours: 1);
 
-  /// Create an Account from a given Private key.
-  final account = Account.fromPrivateKey(
+  /// Create an Account from a given Private key. (signer)
+  final account = await Account.fromPrivateKey(
       '5D39DFFB41BB92C5932C29BAB4E1E5AC2C1901784BF008DC937A8A460B925331',
       networkType);
 
   /// Create an Address from a given Public key.
-  final recipient = Address.fromPublicKey(
+  final recipient = await Address.fromPublicKey(
       '68f50e10e5b8be2b7e9ddb687a667d6e94dd55fe02b4aed8195f51f9a242558c',
       networkType);
 
-  /// Create a  transaction type transfer
-  final ttxOne = TransferTransaction(
+  /// Create a transfer type transaction as the first inner transaction
+  final transaction1 = TransferTransaction.create(
       // The maximum amount of time to include the transaction in the blockchain.
       deadline,
       // The Address of the recipient account.
@@ -54,8 +52,8 @@ void main() async {
       PlainMessage(payload: 'From ProximaX Dart SDK UNO'),
       networkType);
 
-  /// Create a  transaction type transfer
-  final ttxTwo = TransferTransaction(
+  /// Create another transfer type transaction as the second inner transaction
+  final transaction2 = TransferTransaction.create(
       // The maximum amount of time to include the transaction in the blockchain.
       deadline,
       // The Address of the recipient account.
@@ -66,19 +64,20 @@ void main() async {
       PlainMessage(payload: 'From ProximaX Dart SDK DOS'),
       networkType);
 
-  ttxOne.toAggregate = account.publicAccount;
-  ttxTwo.toAggregate = account.publicAccount;
+  transaction1.toAggregate = account.publicAccount;
+  transaction2.toAggregate = account.publicAccount;
 
   // Create Aggregate complete transaction.
-  final aggregateTransaction =
-      AggregateTransaction.complete(deadline, [ttxOne, ttxTwo], networkType);
+  final aggregateTransaction = AggregateTransaction.complete(
+      deadline, [transaction1, transaction2], networkType);
 
-  final stx = account.sign(aggregateTransaction, generationHash);
+  final signedTransaction =
+      await account.signTransaction(aggregateTransaction, generationHash);
 
   try {
-    final restTx = await client.transaction.announce(stx);
+    final restTx = await client.transaction.announce(signedTransaction);
     print(restTx);
-    print('Hash: ${stx.hash}');
+    print('Hash: ${signedTransaction.hash}');
     print('Signer: ${account.publicAccount.publicKey}');
   } on Exception catch (e) {
     print('Exception when calling Transaction->Announce: $e\n');
